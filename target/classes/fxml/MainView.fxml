@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Text?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.election.controller.MainController"
+      spacing="15"
+      padding="20"
+      style="-fx-background-color: linear-gradient(to bottom, #f8f9fa, #e9ecef);">
+    
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-padding: 0 0 10 0;">
+        <Text text="🗳️" style="-fx-font-size: 32px;"/>
+        <VBox spacing="2">
+            <Text text="Election Seat Allocation System" 
+                  style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-fill: #2c3e50;"/>
+            <Text text="Calculate proportional representation using the D'Hondt method" 
+                  style="-fx-font-size: 12px; -fx-fill: #6c757d;"/>
+        </VBox>
+    </HBox>
+    
+    <Separator style="-fx-background-color: #dee2e6;"/>
+    
+    <!-- Main Content -->
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        
+        <!-- Left Panel - Input Forms -->
+        <VBox spacing="15" style="-fx-min-width: 350; -fx-max-width: 400;">
+            
+            <!-- District Information Card -->
+            <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);">
+                <Text text="🏛️ District Information" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-fill: #495057;"/>
+                <Separator style="-fx-background-color: #e9ecef;"/>
+                
+                <VBox spacing="8">
+                    <Label text="District Name:" style="-fx-font-weight: bold; -fx-text-fill: #495057;"/>
+                    <TextField fx:id="districtNameField" promptText="Enter district name" 
+                              style="-fx-background-radius: 4; -fx-border-radius: 4;"/>
+                    
+                    <Label text="Total Seats:" style="-fx-font-weight: bold; -fx-text-fill: #495057;"/>
+                    <TextField fx:id="totalSeatsField" promptText="Enter number of seats" 
+                              style="-fx-background-radius: 4; -fx-border-radius: 4;"/>
+                    
+                    <Button text="Create District" onAction="#handleAddDistrict" 
+                            style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-background-radius: 4; -fx-font-weight: bold; -fx-padding: 8 16;"/>
+                </VBox>
+            </VBox>
+            
+            <!-- Party Information Card -->
+            <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);">
+                <Text text="🏛️ Party Information" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-fill: #495057;"/>
+                <Separator style="-fx-background-color: #e9ecef;"/>
+                
+                <VBox spacing="8">
+                    <Label text="Party Name:" style="-fx-font-weight: bold; -fx-text-fill: #495057;"/>
+                    <TextField fx:id="partyNameField" promptText="Enter party name" 
+                              style="-fx-background-radius: 4; -fx-border-radius: 4;"/>
+                    
+                    <Label text="Vote Count:" style="-fx-font-weight: bold; -fx-text-fill: #495057;"/>
+                    <TextField fx:id="voteCountField" promptText="Enter vote count" 
+                              style="-fx-background-radius: 4; -fx-border-radius: 4;"/>
+                    
+                    <Button text="Add Party" onAction="#handleAddParty" 
+                            style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-background-radius: 4; -fx-font-weight: bold; -fx-padding: 8 16;"/>
+                </VBox>
+            </VBox>
+            
+            <!-- Action Buttons -->
+            <HBox spacing="10">
+                <Button text="Calculate Allocation" onAction="#handleCalculateAllocation" 
+                        style="-fx-background-color: #17a2b8; -fx-text-fill: white; -fx-background-radius: 4; -fx-font-weight: bold; -fx-padding: 10 16;" 
+                        HBox.hgrow="ALWAYS"/>
+                <Button text="Clear All" onAction="#handleClearAll" 
+                        style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-background-radius: 4; -fx-font-weight: bold; -fx-padding: 10 16;"
+                        HBox.hgrow="ALWAYS"/>
+            </HBox>
+            
+            <!-- Current District Info -->
+            <VBox spacing="8" style="-fx-background-color: #e3f2fd; -fx-padding: 12; -fx-background-radius: 6; -fx-border-color: #2196f3; -fx-border-width: 1; -fx-border-radius: 6;">
+                <Text text="📊 Current District" style="-fx-font-weight: bold; -fx-fill: #1976d2;"/>
+                <Text fx:id="currentDistrictInfo" text="No district created" style="-fx-fill: #424242;"/>
+            </VBox>
+            
+        </VBox>
+        
+        <!-- Right Panel - Tables and Results -->
+        <VBox spacing="15" VBox.vgrow="ALWAYS">
+            
+            <!-- Parties Table Card -->
+            <VBox spacing="10" VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Text text="📋 Registered Parties" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-fill: #495057;"/>
+                    <Label fx:id="partyCountLabel" text="(0 parties)" style="-fx-text-fill: #6c757d;"/>
+                </HBox>
+                <Separator style="-fx-background-color: #e9ecef;"/>
+                
+                <TableView fx:id="partiesTable" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+                    <columns>
+                        <TableColumn text="Party Name" fx:id="partyNameColumn" style="-fx-font-weight: bold;"/>
+                        <TableColumn text="Vote Count" fx:id="voteCountColumn" style="-fx-font-weight: bold;"/>
+                        <TableColumn text="Percentage" fx:id="votePercentageColumn" style="-fx-font-weight: bold;"/>
+                    </columns>
+                </TableView>
+            </VBox>
+            
+            <!-- Results Card -->
+            <VBox spacing="10" VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 4, 0, 0, 2);">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Text text="📊 Allocation Results" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-fill: #495057;"/>
+                    <Label fx:id="resultsStatusLabel" text="Ready to calculate" style="-fx-text-fill: #6c757d;"/>
+                </HBox>
+                <Separator style="-fx-background-color: #e9ecef;"/>
+                
+                <TextArea fx:id="resultsArea" editable="false" VBox.vgrow="ALWAYS" 
+                          style="-fx-font-family: 'Monaco', 'Consolas', 'Courier New', monospace; -fx-font-size: 12px; -fx-background-color: #f8f9fa; -fx-border-color: #dee2e6; -fx-border-radius: 4;"/>
+            </VBox>
+            
+        </VBox>
+        
+    </HBox>
+    
+    <!-- Status Bar -->
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <padding>
+            <Insets top="10" right="0" bottom="0" left="0"/>
+        </padding>
+        <Label fx:id="statusLabel" text="Ready" style="-fx-text-fill: #6c757d; -fx-font-size: 12px;"/>
+        <Separator orientation="VERTICAL" style="-fx-background-color: #dee2e6;"/>
+        <Label text="D'Hondt Method" style="-fx-text-fill: #6c757d; -fx-font-size: 12px;"/>
+    </HBox>
+    
+</VBox> 
